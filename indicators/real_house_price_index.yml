@@ -104,7 +104,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.RHP.IX'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.RHP.IX'
       WHERE o.dataflow = 'OECD.ECO.MPD:DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES'
   - areas: [BR, CN, ID, IN, RU, SA, ZA]
     note: { ja: "OECD の値。四半期の値の平均", en: "From the OECD, average of the quarterly values" }
@@ -114,5 +114,5 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.RHP.IX'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.RHP.IX'
       WHERE o.dataflow = 'OECD.ECO.MPD:DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES'

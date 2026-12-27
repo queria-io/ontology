@@ -104,5 +104,5 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.TAX_REV.S13._T._T.PT_B1GQ.A'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.TAX_REV.S13._T._T.PT_B1GQ.A'
       WHERE o.dataflow = 'OECD.CTP.TPS:DSD_REV_COMP_OECD@DF_RSOECD'

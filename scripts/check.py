@@ -415,7 +415,7 @@ def value_problems(con, i: dict) -> list[str]:
     indicator_id = (i.get("same_as") or {}).get("worldbank", "").replace("'", "''")
     reference = con.sql(
         f"""SELECT c.iso2_code, o.year, o.value
-        FROM worldbank.wdi.observations o JOIN worldbank.ppp.countries c USING (country_code)
+        FROM worldbank.wdi.observations o JOIN worldbank.ppp.countries c USING (iso3_code)
         WHERE o.indicator_id = '{indicator_id}' AND o.value <> 0"""
     ).fetchall()
     found = []

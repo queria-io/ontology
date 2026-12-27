@@ -111,7 +111,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.UNE_LF_M.PT_LF_SUB._Z.N._T.Y_GE15._Z.A'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.UNE_LF_M.PT_LF_SUB._Z.N._T.Y_GE15._Z.A'
       WHERE o.dataflow = 'OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M'
   - areas: [AR, BR, ID, IN, RU, SA, ZA]
     note: { ja: "15 歳以上。国際労働機関のモデル推計", en: "Ages 15 and over, ILO modelled estimates" }
@@ -121,7 +121,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM ilo.ilostat.observations o
-      JOIN worldbank.ppp.countries c ON o.area_code = c.country_code
+      JOIN worldbank.ppp.countries c ON o.area_code = c.iso3_code
       WHERE o.indicator_id = 'UNE_2EAP_SEX_AGE_RT' AND o.sex_code = 'SEX_T'
         AND o.classification1_code = 'AGE_YTHADULT_YGE15' AND o.year < year(current_date)
   - area: EU
@@ -145,9 +145,9 @@ entities:
       ja: "対象の国が最も多く、国際基準で計算した値を国どうしで比べられる"
       en: "Covers the most countries, with rates calculated under international standards"
     sql: |
-      SELECT o.country_code AS id, make_date(o.year, 12, 31) AS date, o.value
+      SELECT o.iso3_code AS id, make_date(o.year, 12, 31) AS date, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'SL.UEM.TOTL.NE.ZS' AND NOT c.is_aggregate
     others:
       - source:
@@ -159,7 +159,7 @@ entities:
           ja: "15〜74 歳が対象。定義や集計の方法が変わったときに過去の値も直すので、変わる前の年は世界銀行の値と違うことがある。オランダの 2020 年は 4.9%、世界銀行は 3.8%"
           en: "Covers ages 15 to 74. Past values are adjusted when the definition or processing changes, so the years before a change can differ from the World Bank. For the Netherlands in 2020 it gives 4.9%, against 3.8% from the World Bank"
         sql: |
-          SELECT c.country_code AS id, make_date(e.year, 12, 31) AS date, e.value
+          SELECT c.iso3_code AS id, make_date(e.year, 12, 31) AS date, e.value
           FROM eurostat.statistics.observations e
           JOIN worldbank.ppp.countries c
             ON c.iso2_code = CASE split_part(e.series_key, '.', 5) WHEN 'EL' THEN 'GR' WHEN 'UK' THEN 'GB' ELSE split_part(e.series_key, '.', 5) END

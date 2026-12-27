@@ -119,7 +119,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.N.CPI.PA._T.N.GY'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.N.CPI.PA._T.N.GY'
       WHERE o.dataflow = 'OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL'
   - areas: [AT, BE, CL, EE, ES, GR, HU, LT, LU, LV, PL, PT, SI, TR]
     comparable: false
@@ -130,7 +130,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.N.CPI.PA._T.N.GY'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.N.CPI.PA._T.N.GY'
       WHERE o.dataflow = 'OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL'
   - areas: [ZA]
     note: { ja: "国の消費者物価指数。持ち家の住居費を含む。世界銀行の値", en: "National consumer price index, including the housing costs of homeowners, from the World Bank" }
@@ -140,7 +140,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'FP.CPI.TOTL.ZG'
   - areas: [BR, ID, RU]
     comparable: false
@@ -151,7 +151,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'FP.CPI.TOTL.ZG'
   - areas: [AR]
     comparable: false
@@ -162,7 +162,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.N.CPI.PA._T.N.GY'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.N.CPI.PA._T.N.GY'
       WHERE o.dataflow = 'OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL'
   - areas: [CN, IN, SA]
     comparable: false
@@ -173,7 +173,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'FP.CPI.TOTL.ZG'
   - area: EU
     comparable: false

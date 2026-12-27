@@ -95,7 +95,7 @@ graph LR
 Queria では `un_population.prospects.locations` が両方を持つ。
 
 ```sql
-SELECT p.name, l.country_code
+SELECT p.name, l.iso3_code
 FROM foursquare.places.world_places AS p
 JOIN un_population.prospects.locations AS l ON l.iso2_code = p.country
 ```
