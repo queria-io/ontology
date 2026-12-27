@@ -28,7 +28,7 @@ WHERE indicator = 'population' AND list_contains(country_codes, 'JP');
 
 - 会社や市区町村の 1 件ずつの一覧や、指標の値は入っていません。取り出す SQL を、元のデータセットに対して実行してください
 - SQL は毎日検査していますが、読む先のデータセットが更新された直後は動かないことがあります
-- 用途ごとに事実を並べた `links/` と `uses/` は入っていません
+- `relation_sources` に無い関係は、元のデータセットのテーブルの説明の `relations` に書かれています。今は `recipient` と `mainRegulatoryText` で、`rssystem` にあります
 - ライセンスは CC0 です。SQL で取り出すデータには、元のデータセットのライセンスが付きます
 
 ## ビルド

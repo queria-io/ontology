@@ -40,10 +40,6 @@ GIF と schema.org の語は Queria の公開データセット（gif・schemaor
 - 取り出し方の sql は国ごとに 1 年に 1 行を返し（areas の項目では area・year・value の列を返し、areas の国すべてに値があること）、世界銀行の値との差が、直近の重なる 5 年の中央値で 5% 以内か、単位が % の指標では 0.5 ポイント以内であること
 - 指標の aliases（ほかの呼び名）は、ほかの指標の title・aliases と重ならないこと
 - データ項目の name と aliases はそれぞれ重複せず、互いに重ならないこと
-- links/<実体>.yml のファイル名は entities/ にある実体で、各項目には重複しない name、日本語と英語の title・description・unit、table・key・order・example・sql があること
-- links の table は sql に出てきて、key の列には Queria のカタログでその実体の name か former_names の印（entity）が付いていること
-- links の sql は id の列と order・amount の列を返し、example の ID で 1 行以上を返すこと
-- uses/<用途>.yml には日本語と英語の title・description があり、entity は entities/ にある実体、links はその実体の links/ にある name であること
 """
 
 import csv
@@ -76,23 +72,10 @@ def read_indicators() -> list[dict]:
     return [{**yaml.safe_load(p.read_text(encoding="utf-8")), "file": p.stem} for p in sorted((ROOT / "indicators").glob("*.yml"))]
 
 
-def read_links() -> list[dict]:
-    """links/<実体>.yml の項目。各項目に entity（ファイル名）を足す。"""
-    import yaml
-
-    return [{**link, "entity": p.stem} for p in sorted((ROOT / "links").glob("*.yml")) for link in yaml.safe_load(p.read_text(encoding="utf-8"))]
-
-
 def read_relations() -> list[dict]:
     import yaml
 
     return yaml.safe_load((ROOT / "relations.yml").read_text(encoding="utf-8"))
-
-
-def read_uses() -> list[dict]:
-    import yaml
-
-    return [{**yaml.safe_load(p.read_text(encoding="utf-8")), "file": p.stem} for p in sorted((ROOT / "uses").glob("*.yml"))]
 
 
 def read_kinds() -> list[dict]:
@@ -269,7 +252,6 @@ def vocabulary_relation_problems(r: dict, entity_names: list[str], schemaorg: se
         *(f"{name}: schema.org に {t} が無い" for t in terms if t not in schemaorg),
         *(f"{name}: {same[k]} が Wikidata のプロパティの形でない" for k in ("wikidata", "wikidata_inverse") if k in same and not re.fullmatch(r"P\d+", str(same[k]))),
         *([f"{name}: 標準の語に無い名前なので、same_as の wikidata と、ja と en の reason が要る"] if not standard and not ("wikidata" in same and texts(r, ("reason",))) else []),
-        *([f"{name}: sources が無い"] if not sources else []),
         *(f"{name}: sources の {n} が entities/ に無い" for s in sources for n in [s.get("subject"), *(s.get("objects") or [None])] if n not in ends),
         *(f"{name} {s.get('subject')}: note に ja と en が無い" for s in sources if not texts(s, ("note",))),
         *(f"{name} {s.get('subject')}: source に title の ja と en、https の url が無い" for s in sources if not cited(s)),
@@ -288,7 +270,7 @@ def relation_value_problems(connect, r: dict, entities: list[dict]) -> list[str]
     shapes = {"wikidata": "Q[0-9]+"} | {e["name"]: entity_pattern(e) for e in entities}
     shape = shapes.get
     found = []
-    for s in r["sources"]:
+    for s in r.get("sources") or []:
         label = f"{r['name']} {s['subject']} {s['dataset']}"
         known = " OR ".join(f"(object = '{n}' AND regexp_full_match(object_id, '{shape(n)}'))" for n in s["objects"])
         result = connect().sql(f"CREATE TEMP TABLE pairs AS {s['sql']}; FROM pairs")
@@ -436,53 +418,6 @@ def value_problems(con, i: dict) -> list[str]:
     return found
 
 
-LINK_KEYS = ("table", "key", "order", "example", "sql")
-
-
-def link_problems(link: dict, entity_names: list[str]) -> list[str]:
-    label = f"{link['entity']}.{link.get('name')}"
-    return [
-        *([f"{label}: links/ のファイル名が entities/ に無い"] if link["entity"] not in entity_names else []),
-        *([f"{label}: title・description・unit に ja と en が無い"] if not texts(link, ("title", "description", "unit")) else []),
-        *(f"{label}: {k} が無い" for k in LINK_KEYS if not link.get(k)),
-        *([f"{label}: table が sql に出てこない"] if str(link.get("table")) not in str(link.get("sql")) else []),
-        *(f"{label}: caveats に ja と en が無い" for c in link.get("caveats") or [] if not (c.get("ja") and c.get("en"))),
-    ]
-
-
-def use_problems(use: dict, entity_names: list[str], links: list[dict]) -> list[str]:
-    known = {link["name"] for link in links if link["entity"] == use.get("entity")}
-    return [
-        *([f"{use['file']}: name がファイル名と違う"] if use.get("name") != use["file"] else []),
-        *([f"{use['file']}: title と description に ja と en が無い"] if not texts(use) else []),
-        *([f"{use['file']}: entity の {use.get('entity')} が entities/ に無い"] if use.get("entity") not in entity_names else []),
-        *([f"{use['file']}: links が無い"] if not use.get("links") else []),
-        *(f"{use['file']}: links の {n} が links/{use.get('entity')}.yml に無い" for n in use.get("links") or [] if n not in known),
-        *(f"{use['file']}: links の {n} が重複している" for n in duplicates(use.get("links") or [])),
-    ]
-
-
-def link_fact_problems(connect, link: dict, key_entity: str | None, names: list[str]) -> list[str]:
-    """key の列の実体の印を確かめ、sql を example の ID で実行する。データセットごとに読むバージョンが違うので、項目ごとに接続する。"""
-    label = f"{link['entity']}.{link['name']}"
-    example = str(link["example"]).replace("'", "''")
-    columns = ", ".join(f"count({c})" for c in ("id", link.get("amount")) if c)
-    rows = connect().sql(f"SELECT {columns} FROM (SELECT * FROM ({link['sql']}) WHERE id = '{example}' ORDER BY {link['order']})").fetchall()[0][0]
-    print(f"{label}: {link['example']} で {rows} 行", file=sys.stderr)
-    return [
-        *([f"{label}: {link['table']} の {link['key']} に entity: {link['entity']} が付いていない"] if key_entity not in names else []),
-        *([f"{label}: example の {link['example']} で 1 行も返らない"] if not rows else []),
-    ]
-
-
-def key_entity(link: dict) -> str | None:
-    """Queria のカタログで、key の列に付いている実体の名前。"""
-    import queria
-
-    dataset, schema, table = link["table"].split(".")
-    return next((c.get("entity") for c in queria.columns(dataset, table) if c["schema_name"] == schema and c["name"] == link["key"]), None)
-
-
 def snake(term: str) -> str:
     # gif.vocabulary.terms・schemaorg.vocabulary.properties の snake_case_name と同じ規則（height_CMT → height_cmt）
     return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", term).lower()
@@ -538,19 +473,13 @@ if __name__ == "__main__":
     connect = lambda: queria.connect(token=os.environ.get("QUERIA_TOKEN") or None)
     con = connect()
     types = {r[0] for r in con.sql("SELECT name FROM schemaorg.vocabulary.types").fetchall()}
-    indicators, entities, links, uses, relations = read_indicators(), read_entities(), read_links(), read_uses(), read_relations()
+    indicators, entities, relations = read_indicators(), read_entities(), read_relations()
     identifiers, elements = read_identifiers(), read("data_elements.csv")
     identifier_shape = identifier_problems(identifiers, entities, [e["name"] for e in elements])
     gif, schemaorg = vocabularies(con)
     relation_names = [str(r.get("name")) for r in relations]
     entity_names = [e["name"] for e in entities]
-    names_of = {e["name"]: [e["name"], *(e.get("former_names") or [])] for e in entities}
     shape = [*alias_problems(indicators), *(p for i in indicators for p in [*indicator_problems(i), *entity_source_problems(i, entity_names)])]
-    link_shape = [
-        *(p for link in links for p in link_problems(link, entity_names)),
-        *(f"{n}: links の name が重複している" for n in duplicates([f"{link['entity']}.{link.get('name')}" for link in links])),
-        *(p for use in uses for p in use_problems(use, entity_names, links)),
-    ]
     relation_shape = [
         *(f"{n}: relations.yml の name が重複している" for n in duplicates(relation_names)),
         *(p for r in relations for p in vocabulary_relation_problems(r, entity_names, schemaorg)),
@@ -562,7 +491,6 @@ if __name__ == "__main__":
         *(identifier_shape or [p for i in identifiers if "names" in i for p in name_problems(connect, i)]),
         *(relation_shape or [p for r in relations for p in relation_value_problems(connect, r, entities)]),
         *(shape or [p for i in indicators for p in [*value_problems(con, i), *entity_value_problems(connect, i, entities)]]),
-        *(link_shape or [p for link in links for p in link_fact_problems(connect, link, key_entity(link), names_of[link["entity"]])]),
     ]
     print("\n".join(found) or "ok", file=sys.stderr)
     sys.exit(1 if found else 0)

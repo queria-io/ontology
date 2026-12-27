@@ -18,9 +18,7 @@ other tools can too. Anyone can propose a change by pull request.
 - `indicators/<indicator>.yml`: how to get the same statistic, such as population or unemployment, from each country's own
   tables, which differ in layout and unit, and which source to use for each municipality or company
 - `identifiers.yml`: vocabulary of identifiers, such as corporate numbers and school codes, and how the IDs of entities are built from them
-- `relations.yml`: how entities relate to each other, such as "a facility is in a municipality" or "a company has a parent": the name of each relation, the SQL that returns it, its source and its license
-- `links/<entity>.yml`: facts about an entity. Each one ties the entity to a table, such as "a corporation files financial statements"
-- `uses/<use>.yml`: the facts to read for one purpose, picked from `links/` and put in order
+- `relations.yml`: how entities relate to each other, such as "a facility is in a municipality" or "a company has a parent": the name and meaning of each relation, and the matching standard terms
 - `dataset/`: the dataset (`vocabulary` on Queria) that turns the files above into tables you can search with SQL. It is rebuilt on every merge to main. Edit the files above, not the tables
 
 For example, the entity of `prefecture_code` is `jp.prefecture`. `prefecture` (the name) is a name column and has no entity.
@@ -197,14 +195,32 @@ Each relation in `relations.yml` has:
 - `title`, `description`: in Japanese (`ja`) and English (`en`)
 - `same_as`: terms with the same meaning: `schema_org`, `dcterms`, `org`, and the Wikidata property (`wikidata`, or `wikidata_inverse` for the other direction)
 - `reason` (optional): why the name is not from schema.org. Required when no standard has the term
-- `sources`: how to get the relation. When two sources cover the same kinds of ends, the first one is authoritative, and later ones fill in what it lacks
+- `sources` (optional): how to get the relation. Left out when a dataset declares the relation in its table description. When two sources cover the same kinds of ends, the first one is authoritative, and later ones fill in what it lacks
   - `subject`, `objects`: the two ends, as the `name` of an entity in `entities/`. Facilities, stations and other things whose `jp.school`, `jp.station` or `jp.medical_institution` ID is not known are written as `wikidata`, and their ID is the Wikidata item ID (`Q` and a number)
   - `dataset`: the Queria dataset that holds the original data
   - `license`: the terms of the original data, as one of the license IDs of `dataset`
   - `source`, `note`: same as in the `sources` of an indicator
   - `sql`: a query that returns the relations still in force, one row each
 
-The query returns these columns:
+The dataset that holds the data declares which columns form a relation, under `relations` in the table description. `property` is a `name` in `relations.yml`.
+So far, `recipient` and `mainRegulatoryText` are declared in the tables of `rssystem`.
+
+```yaml
+table: review.expenditures
+relations:
+  - { subject: project_id, property: recipient, object: legal_entity_number }
+```
+
+A declared relation covers every row of the table. In `rssystem` that means projects from every fiscal year, so filter by `review_year` to see only the latest one.
+
+```sql
+SELECT DISTINCT project_id, legal_entity_number
+FROM rssystem.review.expenditures
+WHERE legal_entity_number IS NOT NULL
+  AND review_year = (SELECT max(review_year) FROM rssystem.review.expenditures)
+```
+
+For the other relations, run the `sql` in `sources`. It returns these columns:
 
 - `subject_id`, `object`, `object_id`: the ID of the subject, the entity name of the other end, and its ID. One row per combination
 - `valid_from`: the day the relation began. For `isReplacedBy`, the day it was replaced. NULL when unknown
@@ -321,22 +337,3 @@ the GIF and schema.org terms exist, that `name` is their snake_case form, that `
 ## License
 
 [CC0 1.0](LICENSE).
-
-## Facts
-
-Each item in `links/<entity>.yml` is one kind of fact about that entity. The file name is the `name` of an entity in `entities/`.
-
-- `name`: the name of the fact, unique within the entity
-- `title`, `description`, `unit`: Japanese (`ja`) and English (`en`). `title` is a verb phrase with the entity as its subject, and `unit` is what one row counts
-- `table`, `key`: the table that holds the fact and the column that identifies the entity. That column carries the entity in its `entity` declaration
-- `sql`: a SELECT that returns one row per fact, with the entity's ID in the `id` column
-- `order`: how to sort the rows
-- `amount` (optional): a column of money or quantity that can be summed
-- `caveats` (optional): what to watch for when aggregating, in Japanese and English
-- `example`: an ID that returns at least one row. Use a public body such as a listed company or a government office
-
-To read the facts about one corporation, run `SELECT * FROM (<sql>) WHERE id = '<corporate number>' ORDER BY <order>`.
-
-## Uses
-
-`uses/<use>.yml` has a `name`, a `title` and `description` in Japanese and English, the entity to start from (`entity`), and the facts to read in order (`links`). Each entry of `links` is a `name` in that entity's `links/` file.

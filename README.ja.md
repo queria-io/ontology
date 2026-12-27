@@ -17,9 +17,7 @@ Queria がここを読む。国・自治体・企業の誰でも PR で提案で
   ISO/IEC 11179 のデータ項目（data element）にあたる
 - `indicators/<指標>.yml`: 指標の語彙。人口や失業率など、国ごとに表も単位も違う統計を、同じ指標として取り出す方法
 - `identifiers.yml`: 番号の種類の語彙。法人番号や学校コードなどの名前と、エンティティの ID の作り方
-- `relations.yml`: 実体と実体の関係の語彙。「施設が市区町村にある」「会社に親会社がある」のような関係の名前と、関係を取り出す SQL、出典、ライセンス
-- `links/<実体>.yml`: 実体についての事実の語彙。「法人が決算を開示している」のように、実体とテーブルを結ぶ
-- `uses/<用途>.yml`: 用途の語彙。ある用途で見る事実を、`links/` から選んで並べたもの
+- `relations.yml`: 実体と実体の関係の語彙。「施設が市区町村にある」「会社に親会社がある」のような関係の名前と意味、標準の語との対応
 - `dataset/`: 上のファイルを SQL で検索できるテーブルにするデータセット（Queria の `vocabulary`）。main にマージすると作り直す。語彙はここではなく上のファイルで直す
 
 例えば `prefecture_code`（都道府県コード）の実体は `jp.prefecture`。`prefecture`（都道府県名）は名前の列なので実体を持たない。
@@ -195,14 +193,32 @@ SELECT name_ja FROM (/* jp.local_government_code の names の sql */) WHERE id 
 - `title`・`description`: 日本語（`ja`）と英語（`en`）
 - `same_as`: 同じ意味の語。`schema_org`・`dcterms`・`org` と、Wikidata のプロパティ（`wikidata`、向きが逆のものは `wikidata_inverse`）
 - `reason`（任意）: schema.org の語を使わなかった理由。どの標準にも無い名前では必ず書く
-- `sources`: 関係の取り出し方。同じ種類の両端に出典が 2 つ以上あるときは、先に書いたものを正とし、後のものは先の出典に無い関係を補うのに使う
+- `sources`（任意）: 関係の取り出し方。データセットのテーブルの説明に書いた関係には付けない。同じ種類の両端に出典が 2 つ以上あるときは、先に書いたものを正とし、後のものは先の出典に無い関係を補うのに使う
   - `subject`・`objects`: 関係の両端。`entities/` の実体の `name`。`jp.school`・`jp.station`・`jp.medical_institution` の ID が分からない施設や駅などは `wikidata` と書き、ID に Wikidata の項目 ID（`Q` で始まる番号）を使う
   - `dataset`: 原典を取り込んだ Queria のデータセット
   - `license`: 原典の利用条件。`dataset` に書かれたライセンスの ID から選ぶ
   - `source`・`note`: 指標の `sources` と同じ
   - `sql`: 今も続いている関係を 1 行に 1 本返す SQL
 
-`sql` が返す列:
+どの列がその関係に当たるかは、データを持つデータセットが、テーブルの説明の `relations` に書く。`property` には `relations.yml` の `name` を書く。
+今は `recipient`（支払い先）と `mainRegulatoryText`（根拠法令）が、`rssystem` のテーブルの説明にある。
+
+```yaml
+table: review.expenditures
+relations:
+  - { subject: project_id, property: recipient, object: legal_entity_number }
+```
+
+テーブルの説明に書いた関係は、テーブルの全部の行を指す。`rssystem` では全部の年度の事業が入るので、最新の年度だけを見るときは `review_year` で絞る。
+
+```sql
+SELECT DISTINCT project_id, legal_entity_number
+FROM rssystem.review.expenditures
+WHERE legal_entity_number IS NOT NULL
+  AND review_year = (SELECT max(review_year) FROM rssystem.review.expenditures)
+```
+
+ほかの関係は、`sources` の `sql` で取り出す。`sql` が返す列:
 
 - `subject_id`・`object`・`object_id`: 主語の ID、相手の実体の名前、相手の ID。この 3 つの組で 1 行
 - `valid_from`: 関係が始まった日。`isReplacedBy` では引き継いだ日。分からないときは NULL
@@ -317,36 +333,3 @@ uv run scripts/check.py
 ## ライセンス
 
 [CC0 1.0](LICENSE)。
-
-## 事実
-
-`links/<実体>.yml` の 1 項目は、その実体についての 1 種類の事実を表す。ファイル名は `entities/` の実体の `name`。
-
-- `name`: 事実の名前。同じ実体の中で重複しない
-- `title`・`description`・`unit`: 日本語（`ja`）と英語（`en`）。`title` は実体を主語にした動詞の文、`unit` は行を数える単位
-- `table`・`key`: 事実を持つテーブルと、実体を識別する列。この列にはその実体の `entity` が付いている
-- `sql`: 事実を 1 行ずつ返す SELECT。`id` の列に実体の ID を返す
-- `order`: 行を並べる順
-- `amount`（任意）: 合計してよい金額や数量の列
-- `caveats`（任意）: 集計するときの注意。日本語と英語
-- `example`: 1 行以上を返す ID。上場企業や官公庁など、公共のものを使う
-
-```yaml
-- name: major_shareholders
-  title: { ja: "株を持たれている", en: "Is held by major shareholders" }
-  unit: { ja: "大株主", en: "shareholders" }
-  table: edinet.filings.company_major_shareholders
-  key: legal_entity_number
-  order: shareholding_ratio DESC
-  example: "1180301018771"
-  sql: |
-    SELECT legal_entity_number AS id, period_end, shareholder_name, shareholding_ratio
-    FROM edinet.filings.company_major_shareholders
-    QUALIFY dense_rank() OVER (PARTITION BY legal_entity_number ORDER BY period_end DESC) = 1
-```
-
-ある法人の事実は `SELECT * FROM (<sql>) WHERE id = '<法人番号>' ORDER BY <order>` で取り出す。
-
-## 用途
-
-`uses/<用途>.yml` は `name`、日本語と英語の `title`・`description`、入口になる実体（`entity`）、見る事実の並び（`links`）を持つ。`links` にはその実体の `links/` にある `name` を書く。
