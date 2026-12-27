@@ -13,11 +13,18 @@ description:
 
     Source: [queria-io/vocabulary](https://github.com/queria-io/vocabulary)
 topics:
-  - 語彙
-  - メタデータ
-  - データ標準
-  - オントロジー
-  - 識別子
+  ja:
+    - 語彙
+    - メタデータ
+    - データ標準
+    - オントロジー
+    - 識別子
+  en:
+    - vocabulary
+    - metadata
+    - data standards
+    - ontology
+    - identifiers
 language: ja
 licenses:
   - id: CC0-1.0
