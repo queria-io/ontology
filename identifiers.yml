@@ -90,6 +90,11 @@
   entity_id: true
   same_as: { wikidata: P13179 }
   reuse: unknown
+  history:
+    dates: noticed
+    sql: |
+      SELECT medical_institution_code AS id, name, listed_from AS valid_from, listed_to AS valid_to
+      FROM mhlw.health_insurance.insured_institutions_history
   names:
     sql: |
       SELECT medical_institution_code AS id, name AS name_ja, NULL::VARCHAR AS name_en
