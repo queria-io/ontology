@@ -3,8 +3,8 @@ title:
   ja: 関係の取り出し方
   en: Relation sources
 description:
-  ja: 関係をデータから取り出す SQL と、その出典・ライセンスです。1 行が 1 つの関係の 1 つの出典です。
-  en: The SQL that gets a relation from the data, with its source and license. Each row is one source of one relation.
+  ja: 関係をデータから取り出す SQL と、その出典・ライセンスです。1 行が 1 つの関係の 1 つの出典です。元のデータセットのテーブルの説明に書かれた関係は入りません。
+  en: The SQL that gets a relation from the data, with its source and license. Each row is one source of one relation. Relations declared in the table descriptions of the source datasets are not included.
 sources: [vocabulary]
 primary_key: [relation, position]
 columns:
