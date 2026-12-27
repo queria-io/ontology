@@ -104,5 +104,5 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.WG.USD_PPP.A.Q.MEAN._Z'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.WG.USD_PPP.A.Q.MEAN._Z'
       WHERE o.dataflow = 'OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE'

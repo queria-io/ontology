@@ -97,7 +97,7 @@ The two forms of `country` do not start with each other (`DK` and `DNK`), so joi
 table that holds both codes, such as `un_population.prospects.locations` on Queria:
 
 ```sql
-SELECT p.name, l.country_code
+SELECT p.name, l.iso3_code
 FROM foursquare.places.world_places AS p
 JOIN un_population.prospects.locations AS l ON l.iso2_code = p.country
 ```

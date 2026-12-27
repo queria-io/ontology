@@ -104,7 +104,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.GGFLQ.A'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.GGFLQ.A'
       WHERE o.dataflow = 'OECD.ECO.MAD:DSD_EO@DF_EO' AND o.year < year(current_date)
   - area: EU
     comparable: false

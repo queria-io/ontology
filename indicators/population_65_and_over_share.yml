@@ -107,7 +107,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = 'A.CTRY.' || c.country_code || '._Z.POP.Y_GE65._T.PT_POP'
+      JOIN worldbank.ppp.countries c ON o.series_key = 'A.CTRY.' || c.iso3_code || '._Z.POP.Y_GE65._T.PT_POP'
       WHERE o.dataflow = 'OECD.CFE.EDS:DSD_REG_DEMO@DF_DEMO'
   - areas: [AR, BR, CN, ID, IN, RU, SA, ZA]
     note: { ja: "世界銀行の値", en: "From the World Bank" }
@@ -117,7 +117,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'SP.POP.65UP.TO.ZS'
   - area: EU
     note: { ja: "OECD の値。2020 年 2 月以降の 27 か国", en: "From the OECD, the 27 member states since February 2020" }

@@ -116,7 +116,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM ilo.ilostat.observations o
-      JOIN worldbank.ppp.countries c ON o.area_code = c.country_code
+      JOIN worldbank.ppp.countries c ON o.area_code = c.iso3_code
       WHERE o.indicator_id = 'EAP_2WAP_SEX_AGE_RT' AND o.sex_code = 'SEX_F'
         AND o.classification1_code = 'AGE_YTHADULT_YGE15' AND o.year < year(current_date)
   - areas: [AR, BR, CN, ID, IN, RU, SA, ZA]
@@ -127,6 +127,6 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM ilo.ilostat.observations o
-      JOIN worldbank.ppp.countries c ON o.area_code = c.country_code
+      JOIN worldbank.ppp.countries c ON o.area_code = c.iso3_code
       WHERE o.indicator_id = 'EAP_2WAP_SEX_AGE_RT' AND o.sex_code = 'SEX_F'
         AND o.classification1_code = 'AGE_YTHADULT_YGE15' AND o.year < year(current_date)

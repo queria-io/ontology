@@ -106,7 +106,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.CBGDPR.A'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.CBGDPR.A'
       WHERE o.dataflow = 'OECD.ECO.MAD:DSD_EO@DF_EO' AND o.year < year(current_date)
   - areas: [AR, BR, CN, ID, IN, SA, ZA]
     note: { ja: "OECD の経済見通しの値。最近の年は推計を含む", en: "From the OECD Economic Outlook, with estimates for recent years" }
@@ -116,7 +116,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.CBGDPR.A'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.CBGDPR.A'
       WHERE o.dataflow = 'OECD.ECO.MAD:DSD_EO@DF_EO' AND o.year < year(current_date)
   - areas: [RU]
     note: { ja: "世界銀行の値", en: "From the World Bank" }
@@ -126,5 +126,5 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'BN.CAB.XOKA.GD.ZS'

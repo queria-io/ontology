@@ -106,7 +106,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.EXP_HEALTH.PT_B1GQ._T._Z._T._T._T._Z._Z._Z'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.EXP_HEALTH.PT_B1GQ._T._Z._T._T._T._Z._Z._Z'
       WHERE o.dataflow = 'OECD.ELS.HD:DSD_SHA@DF_SHA'
   - areas: [AR, BR, CN, ID, IN, ZA]
     note: { ja: "OECD の値", en: "From the OECD" }
@@ -116,7 +116,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.EXP_HEALTH.PT_B1GQ._T._Z._T._T._T._Z._Z._Z'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.EXP_HEALTH.PT_B1GQ._T._Z._T._T._T._Z._Z._Z'
       WHERE o.dataflow = 'OECD.ELS.HD:DSD_SHA@DF_SHA'
   - areas: [RU, SA]
     note: { ja: "世界銀行の値", en: "From the World Bank" }
@@ -126,7 +126,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'SH.XPD.CHEX.GD.ZS'
   - area: EU
     note: { ja: "2020 年 2 月以降の 27 か国", en: "The 27 member states since February 2020" }

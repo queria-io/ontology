@@ -104,7 +104,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = c.country_code || '.A.GDPHRS._T.USD_PPP_H.LR.N._Z.PPP'
+      JOIN worldbank.ppp.countries c ON o.series_key = c.iso3_code || '.A.GDPHRS._T.USD_PPP_H.LR.N._Z.PPP'
       WHERE o.dataflow = 'OECD.SDD.TPS:DSD_PDB@DF_PDB'
   - area: EU
     note: { ja: "OECD の値。2020 年 2 月以降の 27 か国", en: "From the OECD, the 27 member states since February 2020" }

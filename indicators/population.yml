@@ -107,7 +107,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM oecd.timeseries.observations o
-      JOIN worldbank.ppp.countries c ON o.series_key = 'A.CTRY.' || c.country_code || '._Z.POP._T._T.PS'
+      JOIN worldbank.ppp.countries c ON o.series_key = 'A.CTRY.' || c.iso3_code || '._Z.POP._T._T.PS'
       WHERE o.dataflow = 'OECD.CFE.EDS:DSD_REG_DEMO@DF_DEMO'
   - areas: [AR, BR, CN, ID, IN, RU, SA, ZA]
     note: { ja: "世界銀行の値", en: "From the World Bank" }
@@ -117,7 +117,7 @@ sources:
     sql: |
       SELECT c.iso2_code AS area, o.year, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'SP.POP.TOTL'
   - area: EU
     note: { ja: "1 月 1 日。2020 年 2 月以降の 27 か国", en: "1 January, the 27 member states since February 2020" }
@@ -192,9 +192,9 @@ entities:
       ja: "世界の国・地域の値がそろい、一人当たりの指標など、一緒に使う指標と出典が同じになる"
       en: "Covers the countries and territories of the world, and shares its source with the indicators shown with it, such as those per person"
     sql: |
-      SELECT o.country_code AS id, make_date(o.year, 7, 1) AS date, o.value
+      SELECT o.iso3_code AS id, make_date(o.year, 7, 1) AS date, o.value
       FROM worldbank.wdi.observations o
-      JOIN worldbank.ppp.countries c USING (country_code)
+      JOIN worldbank.ppp.countries c USING (iso3_code)
       WHERE o.indicator_id = 'SP.POP.TOTL' AND NOT c.is_aggregate
     others:
       - source:
@@ -206,6 +206,6 @@ entities:
           ja: "すべての国を同じ方法で推計し、2024 年からは将来推計。世界銀行がその国の統計機関か Eurostat の値を使う国（アルバニア・ポルトガル・ポーランドなど）では、値が 1% 以上違うことがある。対象の地域が違う国もあり、モルドバは沿ドニエストルを含み、イスラエルは東エルサレムに住むアラブ系の人を含まない"
           en: "Estimated in the same way for every country, with projections from 2024. The values can differ by more than 1% where the World Bank uses figures from the national statistics office or Eurostat, such as Albania, Portugal and Poland. The area covered also differs for some countries: Moldova includes Transnistria, and Israel leaves out the Arab population of East Jerusalem"
         sql: |
-          SELECT country_code AS id, make_date(year, 7, 1) AS date, population * 1000 AS value
+          SELECT iso3_code AS id, make_date(year, 7, 1) AS date, population * 1000 AS value
           FROM un_population.prospects.indicators
-          WHERE variant = 'Medium' AND country_code IS NOT NULL AND year <= 2100
+          WHERE variant = 'Medium' AND iso3_code IS NOT NULL AND year <= 2100
