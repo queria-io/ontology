@@ -421,7 +421,8 @@ def value_problems(con, i: dict) -> list[str]:
     found = []
     for s in i.get("sources") or []:
         column = "area" if "areas" in s else f"'{s['area']}'"
-        fetched = con.sql(f"SELECT {column} AS area, year, value FROM ({s['sql']}) WHERE value IS NOT NULL").fetchall()
+        # NULL は SQL の外で除く。WHERE に書くと結合の条件に入り、年だけの結合が先に動いて、1 つの SQL に 9 分かかることがある
+        fetched = [r for r in con.sql(f"SELECT {column} AS area, year, value FROM ({s['sql']})").fetchall() if r[2] is not None]
         for a in areas_of(s):
             rows = [(y, v) for area, y, v in fetched if area == a]
             values, expected = dict(rows), {y: v for area, y, v in reference if area == a}
