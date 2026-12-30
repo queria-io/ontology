@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/v2/table.json
+table: terms.entity_relations
 title:
   ja: 実体のつながり
   en: Entity relations

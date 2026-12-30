@@ -3,8 +3,8 @@
 [English](README.md)
 
 オープンデータの列に、共通の名前と意味を与えるための語彙。日本から始めている。名前が違う列でも、
-同じものを指していればここで結ぶ。1 つのツール専用ではない。[tabledoc](https://github.com/queria-io/tabledoc) と
-Queria がここを読む。国・自治体・企業の誰でも PR で提案できる。
+同じものを指していればここで結ぶ。1 つのツール専用ではない。[FDL](https://github.com/queria-io/fdl) の
+データセットと Queria がここを読む。国・自治体・企業の誰でも PR で提案できる。
 
 ## ファイル
 
@@ -295,7 +295,11 @@ SELECT 'EU', year, value FROM (
 
 ## データセットからの使い方
 
-[tabledoc](https://tabledoc.queria.io/ja/) のテーブルのファイルでは、列が持つ実体を `entity` に書く。
+[FDL](https://github.com/queria-io/fdl) のデータセットでは、この語彙を `fdl:definitions` に足し、テーブルのファイルで、列が持つ実体を `entity` に書く。参照したバージョンは `fdl-lock.json` に残る。
+
+```bash
+fdl dep add vocabulary https://data.queria.io/vocabulary/ --definitions
+```
 
 ```yaml
 columns:
@@ -307,7 +311,7 @@ columns:
 
 次のツールがここから実体を読むので、新しい実体はまずここに足す。
 
-- tabledoc は `entities/` から[識別子](https://tabledoc.queria.io/ja/spec/identifiers)の一覧を作る
+- FDL は `dataset/datapackage.json` の `entities` を読む。`entities/` を直したら `uv run scripts/definitions.py` で書き直す。CI が違いを確かめる
 - Queria は title と aliases で、何を識別する列があるかからテーブルを探す。また、ここにある実体を書いた列のデータセットを公開できる
 
 ## 語彙の出典
