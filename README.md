@@ -39,7 +39,7 @@ For example, the entity of `prefecture_code` is `jp.prefecture`. `prefecture` (t
 
 Each entity in `entities/<country>.yml` has:
 
-- `name`: the name a column uses to say it holds this entity. It starts with the country code (ISO 3166-1 alpha-2, in lower case) and a dot, as in `jp.city` and `us.cik`. Only the entities in `world.yml`, such as `country` and `disease`, belong to no country and have no country code
+- `name`: the name a column uses to say it holds this entity. It starts with the country code (ISO 3166-1 alpha-2, in lower case) and a dot, as in `jp.city` and `us.sec_filer`. Only the entities in `world.yml`, such as `country` and `disease`, belong to no country and have no country code
 - `former_names` (optional): earlier names. `jp.city` used to be `city`. Some columns may still use an earlier name, so treat it as the current one when you read them. Do not use it on new columns
 - `kind`: the kind that all countries share, one `name` in `kinds.yml` (`country`, `area`, `organization`, `place`, `product`, `legislation`, `project`, `grid`, `postal_code` or `disease`)
 - `level`: the rank of an area by size. The country is 0, the areas directly under it are 1, those under them are 2, and so on. Two ways of dividing the same area can have the same level (`jp.town` and `jp.small_area`). The same level in two countries does not mean a similar size or population

@@ -38,7 +38,7 @@ Queria がここを読む。国・自治体・企業の誰でも PR で提案で
 
 `entities/<国コード>.yml` の実体は次を持つ。
 
-- `name`: 列がこの実体を持つと示すときに書く名前。国コード（ISO 3166-1 の 2 文字、小文字）とドットで始める（`jp.city`・`us.cik`）。国に属さない実体（`world.yml` の `country`・`disease` など）だけ、国コードを付けない
+- `name`: 列がこの実体を持つと示すときに書く名前。国コード（ISO 3166-1 の 2 文字、小文字）とドットで始める（`jp.city`・`us.sec_filer`）。国に属さない実体（`world.yml` の `country`・`disease` など）だけ、国コードを付けない
 - `former_names`（任意）: 前の名前。`jp.city` は `city` だった。列の印に前の名前が残っていることがあるので、読む側は今の名前と同じものとして扱う。新しい列には書かない
 - `kind`: 国をまたいで共通の種類。`kinds.yml` の `name` から選ぶ（`country`・`area`・`organization`・`place`・`product`・`legislation`・`project`・`grid`・`postal_code`・`disease`）
 - `level`: 地域（`area`）の広さの順。国を 0 とし、国の直下を 1、その下を 2 と数える。区切り方が違う 2 つが同じ数になることがある（`jp.town` と `jp.small_area`）。国が違えば、同じ数でも広さや人口の規模は同じとは限らない
