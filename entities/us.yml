@@ -1,6 +1,7 @@
 # 米国の実体。名前は us. で始める。
 
-- name: us.cik
+- name: us.sec_filer
+  former_names: [us.cik]
   kind: organization
   title: { ja: "米国 SEC の提出者（CIK）", en: "SEC filer of the United States (CIK)" }
   description:

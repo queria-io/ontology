@@ -158,7 +158,7 @@
   publisher: { ja: "米国証券取引委員会（SEC）", en: "U.S. Securities and Exchange Commission" }
   url: https://www.sec.gov/search-filings/cik-lookup
   pattern: "[0-9]{10}"
-  entities: [us.cik]
+  entities: [us.sec_filer]
   entity_id: true
   same_as: { wikidata: P5531 }
   reuse: unknown
