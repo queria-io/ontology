@@ -7,8 +7,8 @@
     "en": "Data vocabulary"
   },
   "description": {
-    "ja": "オープンデータの列に共通の名前と意味を与える語彙です。列の標準の名前、法人番号や学校コードなどの番号の種類、エンティティどうしの関係、人口や失業率などの指標を、データから取り出す SQL と一緒に収録しています。\n\n出典：[queria-io/vocabulary](https://github.com/queria-io/vocabulary)",
-    "en": "A vocabulary that gives shared names and meanings to the columns of open data. It covers standard column names, identifiers such as corporate numbers and school codes, relations between entities, and indicators such as population and the unemployment rate, with the SQL that gets them from the data.\n\nSource: [queria-io/vocabulary](https://github.com/queria-io/vocabulary)"
+    "ja": "オープンデータの列に共通の名前と意味を与える語彙です。列の標準の名前、法人番号や学校コードなどの番号の種類、エンティティどうしの関係、人口や失業率などの指標を、データから取り出す SQL と一緒に収録しています。\n\n出典：[queria-io/ontology](https://github.com/queria-io/ontology)",
+    "en": "A vocabulary that gives shared names and meanings to the columns of open data. It covers standard column names, identifiers such as corporate numbers and school codes, relations between entities, and indicators such as population and the unemployment rate, with the SQL that gets them from the data.\n\nSource: [queria-io/ontology](https://github.com/queria-io/ontology)"
   },
   "topics": {
     "ja": [
@@ -33,12 +33,12 @@
   "sources": [
     {
       "id": "vocabulary",
-      "title": "queria-io/vocabulary",
-      "url": "https://github.com/queria-io/vocabulary"
+      "title": "queria-io/ontology",
+      "url": "https://github.com/queria-io/ontology"
     }
   ],
   "update_frequency": "irregular",
-  "repository": "https://github.com/queria-io/vocabulary",
+  "repository": "https://github.com/queria-io/ontology",
   "fdl:dbt": {
     "manifest": "target/manifest.json",
     "sql": true

@@ -1,4 +1,4 @@
-# vocabulary
+# Queria Ontology
 
 [日本語](README.ja.md)
 
@@ -6,11 +6,19 @@ Shared names and meanings for the columns of open data, starting with Japan. If 
 for the same thing, this vocabulary links them. [FDL](https://github.com/queria-io/fdl) datasets and Queria read it, and
 other tools can too. Anyone can propose a change by pull request.
 
+## FDL and Queria Semantic
+
+Queria Ontology defines concepts and relationships shared across datasets. FDL versions datasets and records how columns refer to definitions. Queria Semantic (`@queria-io/semantic`) checks the selected definitions, column metadata and key values to plan conversions and links. Queria Viz applies those links to charts.
+
+A column's `entity` names an entity type such as `jp.city`. Chiyoda Ward is an individual entity. The identifier scheme `jp.local_government_code` represents it as `13101` in format `city5` and `131016` in format `city6`. A data element describes what a column represents. A relationship describes how entities relate. A semantic model applies these concepts to specific tables and chooses roles such as origin or destination. A relationship alone cannot determine a join.
+
+The published dataset and existing dependency name remain `vocabulary`. Dataset versions, ontology revisions, code validity dates and the JSON format version are separate.
+
 ## Files
 
 - `entities/<country>.yml`: what a column identifies (prefecture, municipality, grid square, corporation, ...), one file per
-  country by its ISO 3166-1 alpha-2 code (`jp.yml`, `au.yml`). Columns that identify the same entity can be joined, even
-  when their code formats (number of digits) differ. An entity goes on a code column that is a join key, not on a name column
+  country by its ISO 3166-1 alpha-2 code (`jp.yml`, `au.yml`). A shared entity suggests a possible link.
+  Check roles, scope, code formats and values before linking. An entity goes on a code column that is a join key, not on a name column
 - `entities/world.yml`: entities that belong to no single country, such as `country`, `disease` and `aquatic_species`
 - `kinds.yml`: the kinds that all countries share, such as country, area and organization. Each entity names one as its `kind`
 - `data_elements.csv`: what a column represents, and its standard name. These are data elements
@@ -341,3 +349,18 @@ the GIF and schema.org terms exist, that `name` is their snake_case form, that `
 ## License
 
 [CC0 1.0](LICENSE).
+
+## Ontology for linking tables
+
+Run `uv run scripts/ontology.py` after changing the entity files, `identifiers.yml` or
+`ontology.yml`. Commit the generated `ontology.json` alongside the sources.
+Run `uv run scripts/ontology.py --check` to check for drift.
+
+Consumers can load a trusted revision of the JSON directly. Version 1 exposes entity
+aliases and relations, identifier schemes and formats. A format binds an entity and
+a column name to a whole-value pattern. Local schemes are linking keys only and do
+not change entity ID selection. Respect required companion keys and review flags.
+For Japanese local government codes, append the specified zero padding to short
+forms, then calculate the check digit using the declared weights and moduli.
+Verify the digit before shortening. Keep leading zeros and never change geographic level.
+A matching pattern alone does not establish membership in a code list.
