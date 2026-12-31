@@ -330,7 +330,7 @@ columns:
 
 次のツールがここから実体を読むので、新しい実体はまずここに足す。
 
-- FDL は `dataset/datapackage.json` の `entities` を読む。`entities/` を直したら `uv run scripts/definitions.py` で書き直す。CI が違いを確かめる
+- FDL は `dataset/datapackage.json` の `entities` を読む。FDL に組み込み済みの実体は名前だけを記載する。公開テーブルには YAML の説明も残る。`entities/` を直したら `uv run scripts/definitions.py` で書き直す。CI が違いを確かめる
 - Queria は title と aliases で、何を識別する列があるかからテーブルを探す。また、ここにある実体を書いた列のデータセットを公開できる
 
 ## 語彙の出典
