@@ -45,46 +45,252 @@
   },
   "entities": [
     {
-      "name": "au.state"
+      "name": "au.state",
+      "title": {
+        "ja": "オーストラリアの州・特別地域",
+        "en": "State or territory of Australia"
+      },
+      "description": {
+        "ja": "ABS の地理基準（ASGS）の州・特別地域コード（1 桁）で州・特別地域を識別する列",
+        "en": "Identifies an Australian state or territory by its 1-digit ASGS code"
+      },
+      "synonyms": [
+        "state code"
+      ],
+      "pattern": "[0-9]{1}"
     },
     {
-      "name": "au.sa4"
+      "name": "au.sa4",
+      "title": {
+        "ja": "オーストラリアの SA4",
+        "en": "Statistical Area Level 4 of Australia"
+      },
+      "description": {
+        "ja": "ASGS の SA4 コード（3 桁）で統計地域を識別する列",
+        "en": "Identifies an ASGS Statistical Area Level 4 by its 3-digit code"
+      },
+      "synonyms": [
+        "SA4"
+      ],
+      "pattern": "[0-9]{3}"
     },
     {
-      "name": "au.sa3"
+      "name": "au.sa3",
+      "title": {
+        "ja": "オーストラリアの SA3",
+        "en": "Statistical Area Level 3 of Australia"
+      },
+      "description": {
+        "ja": "ASGS の SA3 コード（5 桁）で統計地域を識別する列",
+        "en": "Identifies an ASGS Statistical Area Level 3 by its 5-digit code"
+      },
+      "synonyms": [
+        "SA3"
+      ],
+      "pattern": "[0-9]{5}"
     },
     {
-      "name": "au.sa2"
+      "name": "au.sa2",
+      "title": {
+        "ja": "オーストラリアの SA2",
+        "en": "Statistical Area Level 2 of Australia"
+      },
+      "description": {
+        "ja": "ASGS の SA2 コード（9 桁）で統計地域を識別する列",
+        "en": "Identifies an ASGS Statistical Area Level 2 by its 9-digit code"
+      },
+      "synonyms": [
+        "SA2"
+      ],
+      "pattern": "[0-9]{9}"
     },
     {
-      "name": "au.sa1"
+      "name": "au.sa1",
+      "title": {
+        "ja": "オーストラリアの SA1",
+        "en": "Statistical Area Level 1 of Australia"
+      },
+      "description": {
+        "ja": "ASGS の SA1 コード（11 桁）で統計地域を識別する列。国勢調査の多くの表が最も細かく集計する単位",
+        "en": "Identifies an ASGS Statistical Area Level 1 by its 11-digit code. Most census tables are released down to this level"
+      },
+      "synonyms": [
+        "SA1"
+      ],
+      "pattern": "[0-9]{11}"
     },
     {
-      "name": "au.mb"
+      "name": "au.mb",
+      "title": {
+        "ja": "オーストラリアのメッシュブロック",
+        "en": "Mesh Block of Australia"
+      },
+      "description": {
+        "ja": "ASGS のメッシュブロックコード（11 桁）で ABS の最小の地域を識別する列",
+        "en": "Identifies the smallest ABS area by its 11-digit ASGS Mesh Block code"
+      },
+      "synonyms": [
+        "Mesh Block"
+      ],
+      "pattern": "[0-9]{11}"
     },
     {
-      "name": "au.postal_code"
+      "name": "au.postal_code",
+      "title": {
+        "ja": "オーストラリアの郵便番号",
+        "en": "Postcode of Australia"
+      },
+      "description": {
+        "ja": "4 桁の郵便番号（postcode）で区域を識別する列",
+        "en": "Identifies an Australian area by its 4-digit postcode"
+      },
+      "synonyms": [
+        "postcode"
+      ],
+      "pattern": "[0-9]{4}"
     },
     {
-      "name": "jp.prefecture"
+      "name": "jp.prefecture",
+      "title": {
+        "ja": "都道府県",
+        "en": "Prefecture"
+      },
+      "description": {
+        "ja": "都道府県コード（2 桁）で都道府県を識別する列",
+        "en": "Identifies a prefecture by its 2-digit code"
+      },
+      "synonyms": [
+        "都道府県コード",
+        "都道府県名",
+        "prefecture code"
+      ],
+      "former_names": [
+        "prefecture"
+      ],
+      "pattern": "(?:[0-9]{2}|[0-9]{5}|[0-9]{6})"
     },
     {
-      "name": "jp.city"
+      "name": "jp.city",
+      "title": {
+        "ja": "市区町村",
+        "en": "Municipality"
+      },
+      "description": {
+        "ja": "全国地方公共団体コード（5 桁または検査数字付きの 6 桁）で市区町村を識別する列",
+        "en": "Identifies a municipality by its local government code (5 digits, or 6 with the check digit)"
+      },
+      "synonyms": [
+        "市区町村コード",
+        "全国地方公共団体コード",
+        "団体コード",
+        "自治体",
+        "市町村",
+        "municipality"
+      ],
+      "former_names": [
+        "city"
+      ],
+      "pattern": "(?:[0-9]{5}|[0-9]{6})"
     },
     {
-      "name": "jp.town"
+      "name": "jp.town",
+      "title": {
+        "ja": "町字",
+        "en": "Town (machiaza)"
+      },
+      "description": {
+        "ja": "アドレス・ベース・レジストリの町字 ID で町字を識別する列。町字 ID は全国地方公共団体コードとの組で一意になる",
+        "en": "Identifies a town (machiaza) by its Address Base Registry town ID. The ID is unique only together with the local government code"
+      },
+      "synonyms": [
+        "町字ID",
+        "machiaza"
+      ],
+      "former_names": [
+        "town"
+      ],
+      "pattern": "[0-9]{7}"
     },
     {
-      "name": "jp.small_area"
+      "name": "jp.small_area",
+      "title": {
+        "ja": "町丁・字等",
+        "en": "Small area (chō-chōme / aza)"
+      },
+      "description": {
+        "ja": "国勢調査の小地域コード（KEY_CODE）で町丁・字を識別する列",
+        "en": "Identifies a town block (chō-chōme or aza) by the census small area code (KEY_CODE)"
+      },
+      "synonyms": [
+        "町丁目",
+        "町丁字",
+        "小地域",
+        "町名",
+        "small area"
+      ],
+      "former_names": [
+        "small_area"
+      ],
+      "pattern": "(?:[0-9]{9}|[0-9]{11})"
     },
     {
-      "name": "jp.mesh"
+      "name": "jp.mesh",
+      "title": {
+        "ja": "地域メッシュ",
+        "en": "Grid square (mesh)"
+      },
+      "description": {
+        "ja": "標準地域メッシュのコードで区画を識別する列。次数（1 次〜細分メッシュ）は説明に書く",
+        "en": "Identifies a standard grid square by its mesh code. State the level in the column description"
+      },
+      "synonyms": [
+        "メッシュ",
+        "メッシュコード",
+        "grid"
+      ],
+      "former_names": [
+        "mesh"
+      ],
+      "pattern": "(?:[0-9]{4}|[0-9]{6}|[0-9]{8}|[0-9]{9}|[0-9]{10})"
     },
     {
-      "name": "jp.postal_code"
+      "name": "jp.postal_code",
+      "title": {
+        "ja": "郵便番号",
+        "en": "Postal code"
+      },
+      "description": {
+        "ja": "7 桁の郵便番号で区域を識別する列",
+        "en": "Identifies an area by its 7-digit postal code"
+      },
+      "synonyms": [
+        "zipcode",
+        "zip code"
+      ],
+      "former_names": [
+        "postal_code"
+      ],
+      "pattern": "[0-9]{7}"
     },
     {
-      "name": "jp.legal_entity"
+      "name": "jp.legal_entity",
+      "title": {
+        "ja": "法人",
+        "en": "Legal entity"
+      },
+      "description": {
+        "ja": "国税庁が指定する 13 桁の法人番号で法人を識別する列",
+        "en": "Identifies a legal entity by the 13-digit corporate number assigned by the National Tax Agency"
+      },
+      "synonyms": [
+        "法人番号",
+        "corporate number",
+        "corporation"
+      ],
+      "former_names": [
+        "legal_entity"
+      ],
+      "pattern": "[0-9]{13}"
     },
     {
       "name": "jp.school",
@@ -226,7 +432,22 @@
       "pattern": "[0-9]{10}"
     },
     {
-      "name": "country"
+      "name": "country",
+      "title": {
+        "ja": "国・地域",
+        "en": "Country or territory"
+      },
+      "description": {
+        "ja": "ISO 3166-1 のコードで国・地域を識別する列。世界や所得区分などの集計の行が混ざる列は、除き方を説明に書く",
+        "en": "Identifies a country or territory by its ISO 3166-1 code. If the column also holds aggregates such as the world or income groups, say in its description how to leave them out"
+      },
+      "synonyms": [
+        "国コード",
+        "国名",
+        "country code",
+        "ISO 3166-1"
+      ],
+      "pattern": "(?:[A-Z]{2}|[A-Z]{3})"
     },
     {
       "name": "disease",

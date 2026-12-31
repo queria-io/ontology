@@ -322,7 +322,7 @@ The column name follows `name` in `data_elements.csv` for Japanese public data, 
 
 These read the entities from here, so add a new entity here first:
 
-- FDL reads `entities` in `dataset/datapackage.json`. For entities built into FDL, the package keeps only the name. The published tables still contain the descriptions from the YAML files. After changing `entities/`, write it again with `uv run scripts/definitions.py`. CI checks that they match
+- FDL reads `entities` in `dataset/datapackage.json`. After changing `entities/`, write it again with `uv run scripts/definitions.py`. CI checks that they match
 - Queria uses the titles and aliases to find tables by what they identify, and accepts a dataset whose columns name these entities
 
 ## Sources
