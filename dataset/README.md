@@ -1,6 +1,6 @@
 # データの語彙
 
-[queria-io/vocabulary](https://github.com/queria-io/vocabulary) の語彙を、SQL で検索できるテーブルにしたデータセットです。正本は GitHub の YAML と CSV で、main にマージするたびにこのデータセットを作り直します。語彙の直しや追加は GitHub の PR で受け付けます。
+[queria-io/ontology](https://github.com/queria-io/ontology) の語彙を、SQL で検索できるテーブルにしたデータセットです。正本は GitHub の YAML と CSV で、main にマージするたびにこのデータセットを作り直します。語彙の直しや追加は GitHub の PR で受け付けます。
 
 ## 使い方
 

@@ -1,0 +1,64 @@
+# Bind source column names to representations. "local" schemes are for linking only.
+# A scope is required in addition to the value. No conversion between entity levels.
+schemes:
+  jp.local_government_code:
+    reviewTerms: [独自, 混在, 集計行, 旧様式, 場合も, 島しょ]
+    aliasesByValue: [[city_code, local_government_code], [lg_code_5, lg_code]]
+    check: {weights: [6, 5, 4, 3, 2], modulus: 11, digits_modulus: 10}
+    formats:
+      pref2: {entity: jp.prefecture, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])', pad: '000', columns: [pref_code, prefecture_code, destination_prefecture_code, origin_prefecture_code, loading_prefecture_code, unloading_prefecture_code]}
+      pref5: {entity: jp.prefecture, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])000', pad: '', columns: []}
+      pref6: {entity: jp.prefecture, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])000[0-9]', checked: true, columns: [local_government_code]}
+      city5: {entity: jp.city, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])(?!000)[0-9]{3}', pad: '', columns: [city_code, lg_code_5, current_city_code, parent_city_code, designated_city_code]}
+      city6: {entity: jp.city, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])(?!000)[0-9]{4}', checked: true, columns: [lg_code, local_government_code, 全国地方公共団体コード, address_local_government_code, current_local_government_code, domestic_office_local_government_code, location_local_government_code, school_local_government_code]}
+  jp.legal_entity_number:
+    formats:
+      number13: {columns: [legal_entity_number, corporate_number, successor_legal_entity_number, holder_legal_entity_number, investee_legal_entity_number, operator_legal_entity_number]}
+  jp.school_code:
+    formats:
+      school13: {columns: [school_code, main_school_code, new_school_code]}
+  jp.station_group_code:
+    formats:
+      station6: {columns: [station_group_code]}
+  jp.medical_institution_code:
+    formats:
+      medical10: {columns: [medical_institution_code, successor_medical_institution_code]}
+  jp.law_id:
+    formats:
+      law: {columns: [law_id]}
+  jp.budget_project_id:
+    formats:
+      project: {columns: [project_id], review: year}
+  iso_3166_1:
+    formats:
+      alpha2: {columns: [iso2_code], review: membership}
+      alpha3: {pattern: '[A-Z]{3}', columns: [iso3_code], review: membership}
+  jp.postal_code:
+    local: jp.postal_code
+    formats:
+      postal7: {columns: [postal_code, reporter_postal_code]}
+  jp.street_address_id:
+    local: jp.town
+    requires: [jp.city]
+    formats:
+      town7: {columns: [street_address_id]}
+  jp.key_code:
+    local: jp.small_area
+    formats:
+      census: {columns: [key_code, small_area_code, merged_into_area_code], review: vintage}
+  jp.mesh_code:
+    local: jp.mesh
+    formats:
+      mesh80km: {digits: 4, columns: [mesh_80km_code]}
+      mesh10km: {digits: 6, columns: [mesh_10km_code]}
+      mesh1km: {digits: 8, columns: [mesh_1km_code]}
+      mesh500m: {digits: 9, columns: [mesh_500m_code]}
+      mesh250m: {digits: 10, columns: [mesh_250m_code]}
+      mesh: {columns: [mesh_code], review: resolution}
+  au.state_code: {local: au.state, formats: {state: {columns: [state_code], review: vintage}}}
+  au.sa4_code: {local: au.sa4, formats: {sa4: {columns: [sa4_code], review: vintage}}}
+  au.sa3_code: {local: au.sa3, formats: {sa3: {columns: [sa3_code], review: vintage}}}
+  au.sa2_code: {local: au.sa2, formats: {sa2: {columns: [sa2_code], review: vintage}}}
+  au.sa1_code: {local: au.sa1, formats: {sa1: {columns: [sa1_code], review: vintage}}}
+  au.mesh_block_code: {local: au.mb, formats: {mb: {columns: [mesh_block_code], review: vintage}}}
+  au.postal_code: {local: au.postal_code, formats: {postal4: {columns: [postal_code]}}}
