@@ -11,6 +11,23 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          repository: queria-io/dataset-shared
+          ref: b971e6045e1682d2ecc872602c5ed6d64082fb98
+          path: shared
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/check_entities.py
+      - name: Keep entity definitions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 shared/scripts/check_entities.py --base "$BASE" dataset/datapackage.json
       - uses: astral-sh/setup-uv@v7
       - run: uv run scripts/definitions.py --check
       - run: uv run scripts/ontology.py --check
