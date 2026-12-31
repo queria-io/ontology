@@ -6,7 +6,7 @@ schemes:
     aliasesByValue: [[city_code, local_government_code], [lg_code_5, lg_code]]
     check: {weights: [6, 5, 4, 3, 2], modulus: 11, digits_modulus: 10}
     formats:
-      pref2: {entity: jp.prefecture, pattern: '0[1-9]|[1-3][0-9]|4[0-7]', pad: '000', columns: [pref_code, prefecture_code, destination_prefecture_code, origin_prefecture_code, loading_prefecture_code, unloading_prefecture_code]}
+      pref2: {entity: jp.prefecture, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])', pad: '000', columns: [pref_code, prefecture_code, destination_prefecture_code, origin_prefecture_code, loading_prefecture_code, unloading_prefecture_code]}
       pref5: {entity: jp.prefecture, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])000', pad: '', columns: []}
       pref6: {entity: jp.prefecture, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])000[0-9]', checked: true, columns: [local_government_code]}
       city5: {entity: jp.city, pattern: '(?:0[1-9]|[1-3][0-9]|4[0-7])(?!000)[0-9]{3}', pad: '', columns: [city_code, lg_code_5, current_city_code, parent_city_code, designated_city_code]}
