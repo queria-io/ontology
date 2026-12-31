@@ -3,7 +3,7 @@
 [日本語](README.ja.md)
 
 Shared names and meanings for the columns of open data, starting with Japan. If two datasets use different column names
-for the same thing, this vocabulary links them. [tabledoc](https://github.com/queria-io/tabledoc) and Queria read it, and
+for the same thing, this vocabulary links them. [FDL](https://github.com/queria-io/fdl) datasets and Queria read it, and
 other tools can too. Anyone can propose a change by pull request.
 
 ## Files
@@ -298,7 +298,11 @@ Existing abbreviations such as `lat` or `pref_code` go in `aliases`.
 
 ## Using it in a dataset
 
-In a [tabledoc](https://tabledoc.queria.io/) table file, a column says which entity it holds with `entity`:
+In an [FDL](https://github.com/queria-io/fdl) dataset, add this vocabulary to `fdl:definitions`. `fdl-lock.json` records the version it refers to. In a table file, a column then says which entity it holds with `entity`:
+
+```bash
+fdl dep add vocabulary https://data.queria.io/vocabulary/ --definitions
+```
 
 ```yaml
 columns:
@@ -310,7 +314,7 @@ The column name follows `name` in `data_elements.csv` for Japanese public data, 
 
 These read the entities from here, so add a new entity here first:
 
-- tabledoc builds its list of [identifiers](https://tabledoc.queria.io/spec/identifiers) from `entities/`
+- FDL reads `entities` in `dataset/datapackage.json`. After changing `entities/`, write it again with `uv run scripts/definitions.py`. CI checks that they match
 - Queria uses the titles and aliases to find tables by what they identify, and accepts a dataset whose columns name these entities
 
 ## Sources
