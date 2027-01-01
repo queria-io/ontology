@@ -67,3 +67,9 @@
     ja: "病気、けが、死因の分類"
     en: "A category of diseases, injuries or causes of death"
   schema_org: MedicalCondition
+
+- name: industry
+  title: { ja: "産業", en: "Industry" }
+  description:
+    ja: "事業所などを経済活動の種類で分けた区分"
+    en: "A category of establishments or other units grouped by economic activity"
