@@ -2,10 +2,10 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 
 import yaml
-from dbt.cli.main import dbtRunner
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -35,12 +35,32 @@ def write(name: str, patterns: list[str]) -> None:
     (HERE / "data" / f"{name}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main() -> None:
+def prepare_inputs() -> None:
     (HERE / "data").mkdir(exist_ok=True)
     for name, patterns in FILES.items():
         write(name, patterns)
+
+
+def inputs():
+    return {f"raw_{name}": HERE / "data" / f"{name}.jsonl" for name in FILES}
+
+
+def main() -> None:
+    from dbt.cli.main import dbtRunner
+
+    if os.getenv("FDL_DBT_PREPARED") != "1":
+        prepare_inputs()
     dbt = dbtRunner()
-    for command in (["deps"], ["build"], ["docs", "generate"]):
+    selected = None
+    if (HERE / "shared/scripts/dbt_select.py").exists():
+        from shared.scripts.dbt_select import selection
+
+        selected = selection(inputs())
+    print("dbt selection:", selected if selected is not None else "all")
+    commands = [["build"]] if selected is None else (
+        [["run", "--select", *selected], ["test"]] if selected else [["test"]]
+    )
+    for command in (["deps"], *commands, ["docs", "generate"]):
         if not dbt.invoke(command).success:
             raise SystemExit(f"dbt {' '.join(command)} failed")
 
