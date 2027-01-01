@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""entities/ の実体を、dataset/datapackage.json の entities に書く。ほかのデータセットは、これを fdl:definitions で参照する。
+"""entities/ の実体を、dataset/datapackage.json の entities に書く。
 
     uv run scripts/definitions.py          # 書き直す
     uv run scripts/definitions.py --check  # 古ければ失敗する

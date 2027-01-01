@@ -1,6 +1,7 @@
 # 特定の国に属さない実体。名前に接頭辞を付けない。
 
 - name: country
+  rdf_types: [https://schema.org/Country]
   kind: country
   level: 0
   title: { ja: "国・地域", en: "Country or territory" }
