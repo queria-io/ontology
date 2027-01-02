@@ -12,7 +12,7 @@ Queria Ontology は、異なるデータセットで共通に使う概念と関�
 
 | 用語 | 意味 | 例 |
 |---|---|---|
-| Entity Type | 識別する対象の種類。列の `entity` で宣言する | `jp.city` |
+| Entity Type | 識別する対象の種類。列の `rdfType` にクラスの URI を書く | `jp.city` |
 | Entity | 個別の対象 | 千代田区 |
 | Identifier Scheme | 番号を付与する体系 | `jp.local_government_code` |
 | Format | コードの表現形式 | `city5`、`city6` |
@@ -314,24 +314,17 @@ SELECT 'EU', year, value FROM (
 
 ## データセットからの使い方
 
-[FDL](https://github.com/queria-io/fdl) のデータセットでは、この語彙を `fdl:definitions` に足し、テーブルのファイルで、列が持つ実体を `entity` に書く。参照したバージョンは `fdl-lock.json` に残る。
-
-```bash
-fdl dep add vocabulary https://data.queria.io/vocabulary/ --definitions
-```
+`rdfType` 対応の [FDL](https://github.com/queria-io/fdl) で `fdl add queria/vocabulary` を実行すると、パッケージのバージョンを `fdl-lock.json` に固定できます。テーブルの `*.fdl.yml` または `*.fdl.md` の冒頭に [Table Schema のクラス URI](https://datapackage.org/standard/table-schema/#rdftype) を指定します。
 
 ```yaml
 columns:
-  - name: postal_code
-    entity: jp.postal_code
+  - name: city_code
+    rdfType: https://queria.io/ns#jp.city
 ```
 
-列名は、日本の公的データなら `data_elements.csv` の `name` に、一般のデータなら `schema_org` を snake_case にしたもの（空なら `name`）に揃える。`entity` は `entities/` の `name` に揃える。
+[classes.jsonld](classes.jsonld) には各クラスの定義と日英の名称があります。`ontology.json` の `rdfTypes` の先頭がそのクラスの URI です。原本の `rdf_types` に、入力として受け付ける外部のクラスを追加できます。例えば国だけの列には `https://schema.org/Country`、国と地域を含む列には `https://queria.io/ns#country` を使います。同じコード体系を使える場合も、表現形式と結合条件は別に確認します。
 
-次のツールがここから実体を読むので、新しい実体はまずここに足す。
-
-- FDL は `dataset/datapackage.json` の `entities` を読む。`entities/` を直したら `uv run scripts/definitions.py` で書き直す。CI が違いを確かめる
-- Queria は title と aliases で、何を識別する列があるかからテーブルを探す。また、ここにある実体を書いた列のデータセットを公開できる
+列名は `data_elements.csv` に合わせます。`entities/` を編集したら、`uv run scripts/definitions.py` でパッケージの定義を、`uv run scripts/ontology.py` で JSON と JSON-LD を更新します。CI が3ファイルを検査します。
 
 ## 語彙の出典
 

@@ -10,7 +10,7 @@ other tools can too. Anyone can propose a change by pull request.
 
 Queria Ontology defines concepts and relationships shared across datasets. FDL versions datasets and records how columns refer to definitions. Queria Semantic (`@queria-io/semantic`) checks the selected definitions, column metadata and key values to plan conversions and links. Queria Viz applies those links to charts.
 
-A column's `entity` names an entity type such as `jp.city`. Chiyoda Ward is an individual entity. The identifier scheme `jp.local_government_code` represents it as `13101` in format `city5` and `131016` in format `city6`. A data element describes what a column represents. A relationship describes how entities relate. A semantic model applies these concepts to specific tables and chooses roles such as origin or destination. A relationship alone cannot determine a join.
+A column's `rdfType` identifies a class such as `https://queria.io/ns#jp.city`. Chiyoda Ward is an individual entity. The identifier scheme `jp.local_government_code` represents it as `13101` in format `city5` and `131016` in format `city6`. A data element describes what a column represents. A relationship describes how entities relate. A semantic model applies these concepts to specific tables and chooses roles such as origin or destination. A relationship alone cannot determine a join.
 
 The published dataset and existing dependency name remain `vocabulary`. Dataset versions, ontology revisions, code validity dates and the JSON format version are separate.
 
@@ -306,24 +306,17 @@ Existing abbreviations such as `lat` or `pref_code` go in `aliases`.
 
 ## Using it in a dataset
 
-In an [FDL](https://github.com/queria-io/fdl) dataset, add this vocabulary to `fdl:definitions`. `fdl-lock.json` records the version it refers to. In a table file, a column then says which entity it holds with `entity`:
-
-```bash
-fdl dep add vocabulary https://data.queria.io/vocabulary/ --definitions
-```
+With an [FDL](https://github.com/queria-io/fdl) CLI that supports `rdfType`, run `fdl add queria/vocabulary` to pin the package in `fdl-lock.json`. Set the [Table Schema class URI](https://datapackage.org/standard/table-schema/#rdftype) in the table's `*.fdl.yml` or Markdown front matter.
 
 ```yaml
 columns:
-  - name: postal_code
-    entity: jp.postal_code
+  - name: city_code
+    rdfType: https://queria.io/ns#jp.city
 ```
 
-The column name follows `name` in `data_elements.csv` for Japanese public data, and the `schema_org` term in snake_case for general data (`name` when it is empty). `entity` follows `name` in `entities/`.
+[classes.jsonld](classes.jsonld) declares each Queria class with its English and Japanese labels. Each entry in `ontology.json` lists the class URI first in `rdfTypes`. The optional `rdf_types` list in the source adds external classes accepted as inputs. For example, use `https://schema.org/Country` for countries and `https://queria.io/ns#country` for a mix of countries and territories. The two can use the same code scheme. The class alone does not specify the code format or a join key.
 
-These read the entities from here, so add a new entity here first:
-
-- FDL reads `entities` in `dataset/datapackage.json`. After changing `entities/`, write it again with `uv run scripts/definitions.py`. CI checks that they match
-- Queria uses the titles and aliases to find tables by what they identify, and accepts a dataset whose columns name these entities
+Follow `data_elements.csv` for column names. After editing `entities/`, run `uv run scripts/definitions.py` to refresh the package definitions and `uv run scripts/ontology.py` to refresh both machine-readable files. CI checks all three.
 
 ## Sources
 

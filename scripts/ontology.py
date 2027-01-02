@@ -28,13 +28,24 @@ def read(path):
 
 def build():
     entities = {}
+    classes = []
+    seen_types = set()
     for path in sorted((ROOT / "entities").glob("*.yml")):
         for raw in read(path):
             e = definition(raw)
             name = e["name"]
             if name in entities:
                 raise ValueError(name)
-            entities[name] = dict(kind=raw["kind"], aliases=e.get("former_names", []),
+            if not re.fullmatch(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*", name):
+                raise ValueError(f"Invalid class name: {name}")
+            uri = f"https://queria.io/ns#{name}"
+            types = [uri, *raw.get("rdf_types", [])]
+            for rdf_type in types:
+                if not re.fullmatch(r"https://[^/?#\s]+/[^\s]+", rdf_type) or rdf_type in seen_types:
+                    raise ValueError(f"Invalid or duplicate class URI: {rdf_type}")
+                seen_types.add(rdf_type)
+            classes.append({"@id": uri, "@type": "rdfs:Class", "label": raw["title"]})
+            entities[name] = dict(rdfTypes=types, kind=raw["kind"], aliases=e.get("former_names", []),
                                   pattern=e["pattern"], relations=raw.get("relations", []))
     properties = {r["name"] for r in read(ROOT / "relations.yml")}
     for name, entity in entities.items():
@@ -76,14 +87,22 @@ def build():
                     raise ValueError((entity, col))
                 seen.add((entity, col))
             formats[fmt] = dict(rule, entity=entity, pattern=pattern)
-    return dict(version=1, entities=entities, schemes=schemes)
+    graph = {
+        "@context": {
+            "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+            "label": {"@id": "rdfs:label", "@container": "@language"},
+        },
+        "@graph": classes,
+    }
+    return {"ontology.json": dict(version=1, entities=entities, schemes=schemes), "classes.jsonld": graph}
 
 
 if __name__ == "__main__":
-    data = json.dumps(build(), ensure_ascii=False, sort_keys=True, indent=2) + "\n"
-    target = ROOT / "ontology.json"
-    if "--check" in sys.argv:
-        if target.read_text(encoding="utf-8") != data:
-            sys.exit("regenerate ontology.json with uv run scripts/ontology.py")
-    else:
-        target.write_text(data, encoding="utf-8")
+    for filename, payload in build().items():
+        data = json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        target = ROOT / filename
+        if "--check" in sys.argv:
+            if target.read_text(encoding="utf-8") != data:
+                sys.exit(f"regenerate {filename} with uv run scripts/ontology.py")
+        else:
+            target.write_text(data, encoding="utf-8")

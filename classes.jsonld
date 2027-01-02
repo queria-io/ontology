@@ -1,0 +1,203 @@
+{
+  "@context": {
+    "label": {
+      "@container": "@language",
+      "@id": "rdfs:label"
+    },
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://queria.io/ns#au.state",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "State or territory of Australia",
+        "ja": "オーストラリアの州・特別地域"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#au.sa4",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Statistical Area Level 4 of Australia",
+        "ja": "オーストラリアの SA4"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#au.sa3",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Statistical Area Level 3 of Australia",
+        "ja": "オーストラリアの SA3"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#au.sa2",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Statistical Area Level 2 of Australia",
+        "ja": "オーストラリアの SA2"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#au.sa1",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Statistical Area Level 1 of Australia",
+        "ja": "オーストラリアの SA1"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#au.mb",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Mesh Block of Australia",
+        "ja": "オーストラリアのメッシュブロック"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#au.postal_code",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Postcode of Australia",
+        "ja": "オーストラリアの郵便番号"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.prefecture",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Prefecture",
+        "ja": "都道府県"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.city",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Municipality",
+        "ja": "市区町村"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.town",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Town (machiaza)",
+        "ja": "町字"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.small_area",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Small area (chō-chōme / aza)",
+        "ja": "町丁・字等"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.mesh",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Grid square (mesh)",
+        "ja": "地域メッシュ"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.postal_code",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Postal code",
+        "ja": "郵便番号"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.legal_entity",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Legal entity",
+        "ja": "法人"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.school",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "School",
+        "ja": "学校"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.station",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Railway station",
+        "ja": "駅"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.medical_institution",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Medical institution",
+        "ja": "医療機関"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.law",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Law",
+        "ja": "法令"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.budget_project",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "National budget project",
+        "ja": "国の事業"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#jp.crop",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Crop",
+        "ja": "農作物"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#us.sec_filer",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "SEC filer of the United States (CIK)",
+        "ja": "米国 SEC の提出者（CIK）"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#country",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Country or territory",
+        "ja": "国・地域"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#disease",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Disease",
+        "ja": "病気"
+      }
+    },
+    {
+      "@id": "https://queria.io/ns#aquatic_species",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Aquatic species",
+        "ja": "水産物の種"
+      }
+    }
+  ]
+}
