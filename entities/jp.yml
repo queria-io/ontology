@@ -257,7 +257,7 @@
 
 - name: jp.jsic_2013
   kind: industry
-  title: { ja: "日本標準産業分類（2013年10月改定）", en: "Japan Standard Industrial Classification (October 2013 revision)" }
+  title: { ja: "日本標準産業分類の分類項目（2013年10月改定）", en: "Category of the Japan Standard Industrial Classification (October 2013 revision)" }
   description:
     ja: "2013年10月改定の日本標準産業分類の中分類（2桁）または細分類（4桁）を識別します。先頭の0を残し、同じ改定の同じ階層どうしで照合します。"
     en: "Identifies a major group (2 digits) or an industry (4 digits) in the October 2013 revision of JSIC. Keep leading zeros and match codes within the same revision and level."
