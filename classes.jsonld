@@ -168,6 +168,14 @@
       }
     },
     {
+      "@id": "https://queria.io/ns#jp.jsic_2013",
+      "@type": "rdfs:Class",
+      "label": {
+        "en": "Category of the Japan Standard Industrial Classification (October 2013 revision)",
+        "ja": "日本標準産業分類の分類項目（2013年10月改定）"
+      }
+    },
+    {
       "@id": "https://queria.io/ns#us.sec_filer",
       "@type": "rdfs:Class",
       "label": {

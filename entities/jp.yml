@@ -254,3 +254,21 @@
       title:
         ja: "CVO の ID。`C` と 1〜4 桁の数字。キャベツは `C85`"
         en: "CVO ID: C and 1 to 4 digits. Cabbage is C85"
+
+- name: jp.jsic_2013
+  kind: industry
+  title: { ja: "日本標準産業分類の分類項目（2013年10月改定）", en: "Category of the Japan Standard Industrial Classification (October 2013 revision)" }
+  description:
+    ja: "2013年10月改定の日本標準産業分類の中分類（2桁）または細分類（4桁）を識別します。先頭の0を残し、同じ改定の同じ階層どうしで照合します。"
+    en: "Identifies a major group (2 digits) or an industry (4 digits) in the October 2013 revision of JSIC. Keep leading zeros and match codes within the same revision and level."
+  aliases: ["日本標準産業分類", "平成25年10月改定", "産業分類コード", "JSIC 2013"]
+  url: https://www.e-stat.go.jp/classifications/terms/10
+  forms:
+    - digits: 2
+      title:
+        ja: "中分類。例は 01（農業）です。"
+        en: "Major group, such as 01 (Agriculture)"
+    - digits: 4
+      title:
+        ja: "細分類。例は 0111（米作農業）です。"
+        en: "Industry, such as 0111 (Rice farming)"
