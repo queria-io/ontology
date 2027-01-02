@@ -38,6 +38,5 @@ jobs:
     with:
       dataset_name: vocabulary
       working_directory: dataset
-      create_dataset: public
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
