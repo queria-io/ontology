@@ -33,6 +33,10 @@ schemes:
     formats:
       alpha2: {columns: [iso2_code], review: membership}
       alpha3: {pattern: '[A-Z]{3}', columns: [iso3_code], review: membership}
+  jp.jsic_2013:
+    local: jp.jsic_2013
+    formats:
+      code: {columns: []}
   jp.postal_code:
     local: jp.postal_code
     formats:
