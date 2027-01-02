@@ -159,12 +159,6 @@
       ],
       "relations": []
     },
-    "jp.jsic_2013": {
-      "aliases": [],
-      "kind": "industry",
-      "pattern": "(?:[0-9]{2}|[0-9]{4})",
-      "relations": []
-    },
     "jp.law": {
       "aliases": [],
       "kind": "legislation",
@@ -559,21 +553,6 @@
       "entities": [],
       "entityId": false,
       "pattern": "E[0-9]{5}"
-    },
-    "jp.jsic_2013": {
-      "aliases": [],
-      "entities": [
-        "jp.jsic_2013"
-      ],
-      "entityId": false,
-      "formats": {
-        "code": {
-          "columns": [],
-          "entity": "jp.jsic_2013",
-          "pattern": "(?:[0-9]{2}|[0-9]{4})"
-        }
-      },
-      "pattern": "(?:[0-9]{2}|[0-9]{4})"
     },
     "jp.key_code": {
       "aliases": [],

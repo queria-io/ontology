@@ -413,24 +413,6 @@
       "pattern": "C[0-9]{1,4}"
     },
     {
-      "name": "jp.jsic_2013",
-      "title": {
-        "ja": "日本標準産業分類の分類項目（2013年10月改定）",
-        "en": "Category of the Japan Standard Industrial Classification (October 2013 revision)"
-      },
-      "description": {
-        "ja": "2013年10月改定の日本標準産業分類の中分類（2桁）または細分類（4桁）を識別します。先頭の0を残し、同じ改定の同じ階層どうしで照合します。",
-        "en": "Identifies a major group (2 digits) or an industry (4 digits) in the October 2013 revision of JSIC. Keep leading zeros and match codes within the same revision and level."
-      },
-      "synonyms": [
-        "日本標準産業分類",
-        "平成25年10月改定",
-        "産業分類コード",
-        "JSIC 2013"
-      ],
-      "pattern": "(?:[0-9]{2}|[0-9]{4})"
-    },
-    {
       "name": "us.sec_filer",
       "title": {
         "ja": "米国 SEC の提出者（CIK）",

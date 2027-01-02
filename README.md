@@ -14,8 +14,6 @@ A column's `rdfType` identifies a class such as `https://queria.io/ns#jp.city`. 
 
 The published dataset and existing dependency name remain `vocabulary`. Dataset versions, ontology revisions, code validity dates and the JSON format version are separate.
 
-The class `jp.jsic_2013` identifies a category of the October 2013 revision of the Japan Standard Industrial Classification. Its local scheme `jp.jsic_2013` uses one string format, `code`, for both two-digit and four-digit entries. Match the complete code, including leading zeros. A two-digit prefix does not link a four-digit entry to a group. Bind the scheme explicitly because other revisions may use the same column names.
-
 ## Files
 
 - `entities/<country>.yml`: what a column identifies (prefecture, municipality, grid square, corporation, ...), one file per
